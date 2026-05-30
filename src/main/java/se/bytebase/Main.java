@@ -9,12 +9,13 @@ import se.bytebase.subsystems.CodecFactory;
 import se.bytebase.subsystems.MPEG4CompressionCodec;
 import se.bytebase.subsystems.VideoFile;
 
+// Goal: Create a reuasable "Facade" that the client uses to convert its video, also add support for OOG conversion
 public class Main {
   public static void main(String[] args) {
 
     VideoFile file = new VideoFile("funny-cats.ogg");
     Codec sourceCodec = CodecFactory.extract(file);
-    System.out.println("\nVideoConversionFacade: starting conversion...");
+    System.out.println("\nstarting conversion...");
 
     Codec destinationCodec;
     destinationCodec = new MPEG4CompressionCodec();
@@ -23,6 +24,6 @@ public class Main {
     VideoFile intermediateResult = BitrateReader.convert(buffer, destinationCodec);
     File result = new AudioMixer().fix(intermediateResult);
 
-    System.out.println("VideoConversionFacade: conversion completed.");
+    System.out.println("conversion completed.");
   }
 }
