@@ -9,7 +9,9 @@ import se.bytebase.subsystems.CodecFactory;
 import se.bytebase.subsystems.MPEG4CompressionCodec;
 import se.bytebase.subsystems.VideoFile;
 
-// Goal: Create a reuasable "Facade" that the client uses to convert its video, also add support for OOG conversion
+// TODO: Main does everything itself — calls CodecFactory, BitrateReader, AudioMixer directly.
+// Create a VideoConversionFacade that wraps all conversion steps into one method.
+// Main should only use the facade, not know about the subsystem.
 public class Main {
   public static void main(String[] args) {
 
