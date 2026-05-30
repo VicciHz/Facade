@@ -12,7 +12,7 @@ import se.bytebase.subsystems.VideoFile;
 // TODO: Main does everything itself — calls CodecFactory, BitrateReader, AudioMixer directly.
 // Create a VideoConversionFacade that wraps all conversion steps into one method.
 // Main should only use the facade, not know about the subsystem.
-// BONUS: Create your own "Compression" type and use it in the Facade
+// BONUS: Create your own "Compression" type and use it in the Facade.
 public class Main {
   public static void main(String[] args) {
 
